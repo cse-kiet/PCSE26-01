@@ -1,57 +1,78 @@
 """
-Initialization script to run database migrations and setup on startup
+Initialization script to create database tables on startup
+This bypasses migrations and directly creates tables using SQLAlchemy
 """
 import os
 import sys
 
 def init_database():
-    """Initialize database with migrations"""
+    """Initialize database by creating all tables"""
+    print("=" * 60)
+    print("STARTING DATABASE INITIALIZATION")
+    print("=" * 60)
+    
     try:
-        # Import after setting up the path
+        # Import Flask app and database
         from app import app, db
         
         with app.app_context():
+            print("\n📊 Checking database connection...")
+            
+            # Test database connection
             try:
-                # First, try to run migrations using Flask-Migrate
-                print("=" * 50)
-                print("Attempting to run database migrations...")
-                print("=" * 50)
-                
-                from flask_migrate import upgrade
-                upgrade()
-                print("✓ Database migrations completed successfully!")
-                
-            except Exception as migration_error:
-                print(f"⚠ Migration error: {str(migration_error)}")
-                print("Falling back to db.create_all()...")
-                
-                try:
-                    # Fallback: Create all tables directly
-                    db.create_all()
-                    print("✓ Database tables created successfully using db.create_all()!")
-                except Exception as create_error:
-                    print(f"✗ Error creating tables: {str(create_error)}")
-                    print("WARNING: Database may not be properly initialized!")
-                    # Don't exit - let the app try to start anyway
+                db.engine.connect()
+                print("✓ Database connection successful!")
+            except Exception as conn_error:
+                print(f"✗ Database connection failed: {str(conn_error)}")
+                print("⚠ WARNING: App will start but database operations will fail!")
+                return
+            
+            # Drop all tables first (fresh start)
+            print("\n🗑️  Dropping existing tables (if any)...")
+            try:
+                db.drop_all()
+                print("✓ Existing tables dropped")
+            except Exception as drop_error:
+                print(f"⚠ Could not drop tables: {str(drop_error)}")
+            
+            # Create all tables
+            print("\n🏗️  Creating database tables...")
+            try:
+                db.create_all()
+                print("✓ All tables created successfully!")
+            except Exception as create_error:
+                print(f"✗ Error creating tables: {str(create_error)}")
+                import traceback
+                traceback.print_exc()
+                return
             
             # Verify tables were created
+            print("\n🔍 Verifying tables...")
             try:
                 from sqlalchemy import inspect
                 inspector = inspect(db.engine)
                 tables = inspector.get_table_names()
-                print(f"\n✓ Database initialized with {len(tables)} tables: {', '.join(tables)}")
-            except Exception as e:
-                print(f"⚠ Could not verify tables: {str(e)}")
+                
+                if tables:
+                    print(f"✓ Successfully created {len(tables)} tables:")
+                    for table in tables:
+                        print(f"   - {table}")
+                else:
+                    print("✗ No tables found! Database initialization may have failed.")
+                    
+            except Exception as verify_error:
+                print(f"⚠ Could not verify tables: {str(verify_error)}")
             
-            print("=" * 50)
-            print("Database initialization complete!")
-            print("=" * 50)
+            print("\n" + "=" * 60)
+            print("DATABASE INITIALIZATION COMPLETE!")
+            print("=" * 60 + "\n")
             
     except Exception as e:
-        print(f"✗ CRITICAL ERROR during database initialization: {str(e)}")
-        print("The application will attempt to start, but database operations may fail.")
+        print(f"\n✗ CRITICAL ERROR: {str(e)}")
+        print("The application will attempt to start anyway.")
         import traceback
         traceback.print_exc()
+        print("\n" + "=" * 60 + "\n")
 
 if __name__ == "__main__":
     init_database()
