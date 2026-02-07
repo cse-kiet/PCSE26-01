@@ -1,0 +1,252 @@
+{% extends "base.html" %}
+
+{% block title %}Home{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section">
+    <div class="row align-items-center">
+        <div class="col-lg-6 mb-5 mb-lg-0">
+            <h1 class="display-4 hero-title">Monitor Your Brain Stroke Risk</h1>
+            <p class="hero-text">Take control of your health with our advanced risk assessment tools. Track vital
+                metrics, monitor glucose levels, and receive personalized insights to prevent brain strokes.</p>
+            {% if not current_user.is_authenticated %}
+            <div class="d-grid gap-3 d-md-flex">
+                <a href="{{ url_for('register') }}" class="btn btn-primary btn-lg me-md-2">Get Started Now</a>
+                <a href="{{ url_for('login') }}" class="btn btn-outline-primary btn-lg">Login</a>
+            </div>
+            {% else %}
+            <div class="d-grid gap-3 d-md-flex">
+                <a href="{{ url_for('dashboard') }}" class="btn btn-primary btn-lg">Go to Dashboard</a>
+                <a href="{{ url_for('predict') }}" class="btn btn-outline-primary btn-lg">Check Risk</a>
+            </div>
+            {% endif %}
+        </div>
+        <div class="col-lg-6 text-center">
+            <img src="{{ url_for('static', filename='images/hero_image.png') }}" alt="Health Monitoring Illustration"
+                class="img-fluid hero-image">
+        </div>
+    </div>
+</section>
+
+<!-- Features Section -->
+<section class="py-5">
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div class="card h-100 p-4 text-center">
+                <div class="card-body">
+                    <div class="feature-icon">
+                        <i class="bi bi-heart-pulse"></i>
+                    </div>
+                    <h3 class="card-title h4 mb-3">Health Tracking</h3>
+                    <p class="card-text text-muted">Comprehensive monitoring of your vital health metrics including BMI,
+                        blood pressure, and heart health indicators.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card h-100 p-4 text-center">
+                <div class="card-body">
+                    <div class="feature-icon">
+                        <i class="bi bi-graph-up"></i>
+                    </div>
+                    <h3 class="card-title h4 mb-3">Glucose Monitoring</h3>
+                    <p class="card-text text-muted">Keep track of your glucose levels with easy logging and visual
+                        charts to identify trends and anomalies.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card h-100 p-4 text-center">
+                <div class="card-body">
+                    <div class="feature-icon">
+                        <i class="bi bi-file-earmark-medical"></i>
+                    </div>
+                    <h3 class="card-title h4 mb-3">Smart Reports</h3>
+                    <p class="card-text text-muted">Generate detailed PDF health reports to share with your healthcare
+                        provider for better diagnosis.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Educational Section -->
+<section class="py-5 bg-white rounded-3 shadow-sm p-4 mt-4">
+    <div class="text-center mb-5">
+        <h2 class="fw-bold">Understanding Brain Stroke</h2>
+        <p class="text-muted">Knowledge is the first step to prevention</p>
+    </div>
+
+    <div class="row">
+        <div class="col-lg-8 mx-auto">
+            <div class="accordion" id="strokeInfoAccordion">
+                <!-- What is a Stroke -->
+                <div class="accordion-item border-0 mb-3 shadow-sm rounded overflow-hidden">
+                    <h2 class="accordion-header" id="headingOne">
+                        <button class="accordion-button fw-bold" type="button" data-bs-toggle="collapse"
+                            data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                            <i class="bi bi-question-circle-fill me-2 text-primary"></i> What is a Brain Stroke?
+                        </button>
+                    </h2>
+                    <div id="collapseOne" class="accordion-collapse collapse show" aria-labelledby="headingOne"
+                        data-bs-parent="#strokeInfoAccordion">
+                        <div class="accordion-body">
+                            <p>A brain stroke, or cerebrovascular accident (CVA), occurs when blood flow to a part of
+                                the brain is interrupted or reduced, preventing brain tissue from getting oxygen and
+                                nutrients. Brain cells begin to die within minutes.</p>
+                            <div class="row mt-3">
+                                <div class="col-md-6">
+                                    <div class="p-3 bg-light rounded">
+                                        <h6 class="fw-bold text-primary">Ischemic Stroke</h6>
+                                        <p class="small mb-0">Caused by a blockage in an artery that supplies blood to
+                                            the brain. This is the most common type.</p>
+                                    </div>
+                                </div>
+                                <div class="col-md-6 mt-3 mt-md-0">
+                                    <div class="p-3 bg-light rounded">
+                                        <h6 class="fw-bold text-danger">Hemorrhagic Stroke</h6>
+                                        <p class="small mb-0">Caused by bleeding in or around the brain when a blood
+                                            vessel ruptures.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Risk Factors -->
+                <div class="accordion-item border-0 mb-3 shadow-sm rounded overflow-hidden">
+                    <h2 class="accordion-header" id="headingTwo">
+                        <button class="accordion-button collapsed fw-bold" type="button" data-bs-toggle="collapse"
+                            data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+                            <i class="bi bi-exclamation-triangle-fill me-2 text-warning"></i> Risk Factors
+                        </button>
+                    </h2>
+                    <div id="collapseTwo" class="accordion-collapse collapse" aria-labelledby="headingTwo"
+                        data-bs-parent="#strokeInfoAccordion">
+                        <div class="accordion-body">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <h6 class="text-primary fw-bold mb-3">Controllable Factors</h6>
+                                    <ul class="list-group list-group-flush">
+                                        <li class="list-group-item px-0"><i
+                                                class="bi bi-check2-circle text-success me-2"></i>High blood pressure
+                                        </li>
+                                        <li class="list-group-item px-0"><i
+                                                class="bi bi-check2-circle text-success me-2"></i>Smoking & Alcohol</li>
+                                        <li class="list-group-item px-0"><i
+                                                class="bi bi-check2-circle text-success me-2"></i>Diabetes & High
+                                            Cholesterol</li>
+                                        <li class="list-group-item px-0"><i
+                                                class="bi bi-check2-circle text-success me-2"></i>Obesity & Inactivity
+                                        </li>
+                                    </ul>
+                                </div>
+                                <div class="col-md-6 mt-3 mt-md-0">
+                                    <h6 class="text-secondary fw-bold mb-3">Uncontrollable Factors</h6>
+                                    <ul class="list-group list-group-flush">
+                                        <li class="list-group-item px-0"><i
+                                                class="bi bi-dash-circle text-secondary me-2"></i>Age (risk increases
+                                            with age)</li>
+                                        <li class="list-group-item px-0"><i
+                                                class="bi bi-dash-circle text-secondary me-2"></i>Gender & Family
+                                            History</li>
+                                        <li class="list-group-item px-0"><i
+                                                class="bi bi-dash-circle text-secondary me-2"></i>Prior stroke or TIA
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Prevention -->
+                <div class="accordion-item border-0 mb-3 shadow-sm rounded overflow-hidden">
+                    <h2 class="accordion-header" id="headingThree">
+                        <button class="accordion-button collapsed fw-bold" type="button" data-bs-toggle="collapse"
+                            data-bs-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
+                            <i class="bi bi-shield-check-fill me-2 text-success"></i> Prevention Methods
+                        </button>
+                    </h2>
+                    <div id="collapseThree" class="accordion-collapse collapse" aria-labelledby="headingThree"
+                        data-bs-parent="#strokeInfoAccordion">
+                        <div class="accordion-body">
+                            <div class="row g-3">
+                                <div class="col-md-4">
+                                    <div class="text-center p-3 border rounded h-100">
+                                        <i class="bi bi-activity text-primary fs-2 mb-2"></i>
+                                        <h6>Control BP</h6>
+                                        <p class="small text-muted mb-0">Regular monitoring and medication if necessary
+                                        </p>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="text-center p-3 border rounded h-100">
+                                        <i class="bi bi-egg-fried text-warning fs-2 mb-2"></i>
+                                        <h6>Healthy Diet</h6>
+                                        <p class="small text-muted mb-0">Rich in fruits, veggies, and low in saturated
+                                            fats</p>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="text-center p-3 border rounded h-100">
+                                        <i class="bi bi-bicycle text-success fs-2 mb-2"></i>
+                                        <h6>Exercise</h6>
+                                        <p class="small text-muted mb-0">At least 30 minutes of moderate activity daily
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="alert alert-success mt-3 mb-0">
+                                <i class="bi bi-info-circle-fill me-2"></i>
+                                <strong>Did you know?</strong> Up to 80% of strokes are preventable through lifestyle
+                                changes.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FAST Signs -->
+                <div class="accordion-item border-0 shadow-sm rounded overflow-hidden">
+                    <h2 class="accordion-header" id="headingFour">
+                        <button class="accordion-button collapsed fw-bold bg-danger text-white" type="button"
+                            data-bs-toggle="collapse" data-bs-target="#collapseFour" aria-expanded="false"
+                            aria-controls="collapseFour">
+                            <i class="bi bi-lightning-fill me-2"></i> Recognize the Signs (FAST)
+                        </button>
+                    </h2>
+                    <div id="collapseFour" class="accordion-collapse collapse" aria-labelledby="headingFour"
+                        data-bs-parent="#strokeInfoAccordion">
+                        <div class="accordion-body">
+                            <div class="row text-center">
+                                <div class="col-6 col-md-3 mb-3 mb-md-0">
+                                    <div class="display-4 fw-bold text-danger">F</div>
+                                    <h6 class="fw-bold">Face Drooping</h6>
+                                    <p class="small text-muted">One side of the face droops or is numb</p>
+                                </div>
+                                <div class="col-6 col-md-3 mb-3 mb-md-0">
+                                    <div class="display-4 fw-bold text-danger">A</div>
+                                    <h6 class="fw-bold">Arm Weakness</h6>
+                                    <p class="small text-muted">One arm is weak or numb</p>
+                                </div>
+                                <div class="col-6 col-md-3">
+                                    <div class="display-4 fw-bold text-danger">S</div>
+                                    <h6 class="fw-bold">Speech Difficulty</h6>
+                                    <p class="small text-muted">Speech is slurred or difficult</p>
+                                </div>
+                                <div class="col-6 col-md-3">
+                                    <div class="display-4 fw-bold text-danger">T</div>
+                                    <h6 class="fw-bold">Time to Call</h6>
+                                    <p class="small text-muted">Call emergency services immediately</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
