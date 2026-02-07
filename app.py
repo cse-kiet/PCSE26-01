@@ -37,6 +37,31 @@ db.init_app(app)
 # Initialize Flask-Migrate
 migrate = Migrate(app, db)
 
+# Create database tables on startup
+with app.app_context():
+    try:
+        print("\n" + "="*60)
+        print("INITIALIZING DATABASE TABLES")
+        print("="*60)
+        
+        # Test connection
+        db.engine.connect()
+        print("✓ Database connection successful")
+        
+        # Create all tables
+        db.create_all()
+        print("✓ Database tables created/verified")
+        
+        # Verify tables
+        from sqlalchemy import inspect
+        inspector = inspect(db.engine)
+        tables = inspector.get_table_names()
+        print(f"✓ Found {len(tables)} tables: {', '.join(tables)}")
+        print("="*60 + "\n")
+    except Exception as e:
+        print(f"⚠ Database initialization error: {str(e)}")
+        print("App will continue but database operations may fail\n")
+
 # Initialize Login Manager
 login_manager = LoginManager()
 login_manager.init_app(app)
